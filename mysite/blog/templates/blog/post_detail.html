@@ -1,0 +1,10 @@
+<h1>{{ post.title }}</h1>
+<p>{{ post.body }}</p>
+<p><a href="{% url 'home' %}">Back to Home</a></p>
+
+{% if user.is_authenticated %}
+  <p>
+    <a href="{% url 'post_edit' post.pk %}">Edit</a> |
+    <a href="{% url 'post_delete' post.pk %}">Delete</a>
+  </p>
+{% endif %}
